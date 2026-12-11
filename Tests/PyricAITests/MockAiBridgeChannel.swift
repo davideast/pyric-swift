@@ -9,6 +9,7 @@ final class MockAiBridgeChannel: WebSocketTransport, @unchecked Sendable {
         case unaryError(code: String, message: String, aiEnvelope: JSONObject?)
         case streamChunks(chunks: [JSONObject], finishAfterChunks: Bool)
         case streamError(code: String, message: String, aiEnvelope: JSONObject?, partialChunks: [JSONObject])
+        case hold
     }
 
     private let lock = NSLock()
@@ -43,6 +44,12 @@ final class MockAiBridgeChannel: WebSocketTransport, @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         return sentUnsubs
+    }
+
+    func didClose() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return closed
     }
 
     func waitForNextUnsub() async -> String {
@@ -103,6 +110,8 @@ final class MockAiBridgeChannel: WebSocketTransport, @unchecked Sendable {
                     "error": .dictionary(errDict),
                 ]
                 pushEncoded(resFrame)
+            case .hold:
+                break
             case .none, .streamChunks, .streamError:
                 let fallback: [String: AnySendable] = [
                     "type": .string("worker-res"),
@@ -167,6 +176,8 @@ final class MockAiBridgeChannel: WebSocketTransport, @unchecked Sendable {
                     "value": .dictionary(["__error": .dictionary(errDict)]),
                 ]
                 pushEncoded(errSnap)
+            case .hold:
+                break
             default:
                 break
             }
