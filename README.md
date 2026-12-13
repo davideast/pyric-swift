@@ -10,7 +10,7 @@ Do not open issues or pull requests here. Report bugs, request features, and sub
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/davideast/pyric-swift.git", from: "0.1.0-alpha.42"),
+    .package(url: "https://github.com/davideast/pyric-swift.git", from: "0.1.0-alpha.43"),
 ],
 targets: [
     .target(
@@ -26,7 +26,7 @@ targets: [
 
 1. Open **File -> Add Package Dependencies...**
 2. Enter `https://github.com/davideast/pyric-swift.git`.
-3. Select the version rule (for example **Exact Version** `0.1.0-alpha.42` or **Up to Next Minor Version**) and add the library products your target needs.
+3. Select the version rule (for example **Exact Version** `0.1.0-alpha.43` or **Up to Next Minor Version**) and add the library products your target needs.
 
 ## Available Library Products
 
@@ -54,8 +54,8 @@ targets: [
 
 - Source repository: [https://github.com/davideast/pyric](https://github.com/davideast/pyric)
 - Source path: `packages/swift-client`
-- Source ref: `v0.1.0-alpha.42`
-- Source commit: [`44b56a6446d0`](https://github.com/davideast/pyric/commit/44b56a6446d0b146aeb9d78235b53efbe6c008ed) (`44b56a6446d0b146aeb9d78235b53efbe6c008ed`)
+- Source ref: `v0.1.0-alpha.43`
+- Source commit: [`95a8721a9ad3`](https://github.com/davideast/pyric/commit/95a8721a9ad330f80d1d2783465141fcf290b024) (`95a8721a9ad330f80d1d2783465141fcf290b024`)
 
 ## License
 
